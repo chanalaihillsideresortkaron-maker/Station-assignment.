@@ -128,23 +128,30 @@
 }
 @media(prefers-reduced-motion:reduce){.pin{transition:none}}
 
-/* Bilingual meeting announcement popup */
-.announcement-overlay{position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;padding:18px;background:rgba(12,27,32,.68);backdrop-filter:blur(4px)}
-.announcement-modal{position:relative;width:min(520px,100%);overflow:hidden;background:#fff;border:1px solid #d8c49b;border-radius:20px;box-shadow:0 22px 70px rgba(0,0,0,.32);animation:announceIn .28s ease-out}
-.announcement-top{padding:19px 24px;background:linear-gradient(135deg,#17343b,#285c5d);color:#fff;text-align:center}
-.announcement-top .eyebrow{font-size:12px;letter-spacing:2px;text-transform:uppercase;color:#e8cf9d;font-weight:700}
-.announcement-top h2{margin:7px 0 0;font-size:24px}
-.announcement-body{padding:24px 26px;color:#26383d}
-.announcement-lang{padding:0 0 18px;margin:0 0 18px;border-bottom:1px solid #e8ece9}
-.announcement-lang:last-of-type{border-bottom:0;margin-bottom:8px}
-.announcement-lang h3{margin:0 0 10px;color:#2b6664;font-size:16px}
-.announcement-line{display:flex;align-items:center;gap:11px;margin:9px 0;font-size:15px}
-.announcement-line .symbol{width:30px;height:30px;display:grid;place-items:center;flex:0 0 30px;background:#edf4f1;border-radius:9px;color:#245a5a;font-weight:700}
-.announcement-line strong{font-size:16px}
-.announcement-close{display:block;width:100%;border:0;border-radius:10px;padding:12px 18px;background:#1c4d50;color:white;font-size:15px;font-weight:700;cursor:pointer}
-.announcement-close:hover{background:#143b3e}
-@keyframes announceIn{from{opacity:0;transform:translateY(12px) scale(.98)}to{opacity:1;transform:translateY(0) scale(1)}}
-@media(prefers-reduced-motion:reduce){.announcement-modal{animation:none}}
+/* Shift Station bilingual meeting popup */
+.shift-meeting-overlay{position:fixed;inset:0;z-index:10000;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(12,27,32,.72);backdrop-filter:blur(5px)}
+.shift-meeting-modal{width:min(920px,100%);max-height:min(92vh,900px);display:flex;flex-direction:column;overflow:hidden;background:#fff;border:1px solid #d4bd8c;border-radius:20px;box-shadow:0 24px 80px rgba(0,0,0,.38);animation:shiftMeetingIn .25s ease-out}
+.shift-meeting-head{flex:none;padding:18px 24px;text-align:center;color:#fff;background:linear-gradient(135deg,#17343b,#286466);border-bottom:3px solid #c6a66b}
+.shift-meeting-eyebrow{font-size:11px;letter-spacing:1.8px;text-transform:uppercase;color:#f0d49c;font-weight:700}
+.shift-meeting-head h2{font-size:24px;margin:6px 0 3px}
+.shift-meeting-head p{margin:0;color:#e1eeee;font-size:14px}
+.shift-meeting-info{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;padding:13px 18px;background:#f7f5ef;border-bottom:1px solid #e8e2d4}
+.shift-meeting-info span{display:inline-flex;align-items:center;gap:7px;padding:8px 13px;border:1px solid #dfd3b8;border-radius:10px;background:#fff;color:#24464a;font-size:14px;font-weight:700}
+.shift-meeting-scroll{padding:16px 20px;overflow:auto;min-height:0}
+.shift-meeting-group{margin:0 0 15px}
+.shift-meeting-group-title{margin:0 0 9px;padding:7px 10px;background:#edf3f1;border-left:4px solid #c6a66b;border-radius:6px;color:#224c4d;font-size:13px;font-weight:700}
+.shift-meeting-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(125px,1fr));gap:10px}
+.shift-meeting-person{min-width:0;padding:8px;border:1px solid #e0e5e2;border-radius:12px;background:#fff;text-align:center;box-shadow:0 2px 6px rgba(27,53,54,.05)}
+.shift-meeting-person img,.shift-meeting-avatar{display:block;width:74px;height:74px;margin:0 auto 7px;border-radius:50%;object-fit:cover;border:2px solid #d7c18f;background:#edf2ef}
+.shift-meeting-avatar{display:grid;place-items:center;color:#285d5c;font-weight:700;font-size:22px}
+.shift-meeting-person strong{display:block;overflow-wrap:anywhere;color:#263c40;font-size:13px}
+.shift-meeting-person small{display:block;margin-top:3px;color:#6d7b7d;font-size:11px;line-height:1.25}
+.shift-meeting-foot{flex:none;padding:13px 20px 18px;border-top:1px solid #e8ece9;background:#fff}
+.shift-meeting-close{display:block;width:min(360px,100%);margin:auto;border:0;border-radius:11px;padding:12px 18px;background:#1c4d50;color:#fff;font-size:15px;font-weight:700;cursor:pointer}
+.shift-meeting-close:hover{background:#143b3e}
+@keyframes shiftMeetingIn{from{opacity:0;transform:translateY(12px) scale(.985)}to{opacity:1;transform:translateY(0) scale(1)}}
+@media(max-width:520px){.shift-meeting-overlay{padding:7px}.shift-meeting-modal{max-height:96vh;border-radius:14px}.shift-meeting-head{padding:14px 12px}.shift-meeting-head h2{font-size:20px}.shift-meeting-info{padding:10px 8px;gap:7px}.shift-meeting-info span{font-size:12px;padding:7px 9px}.shift-meeting-scroll{padding:12px 10px}.shift-meeting-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}.shift-meeting-person{padding:6px 4px}.shift-meeting-person img,.shift-meeting-avatar{width:58px;height:58px}.shift-meeting-person strong{font-size:11px}.shift-meeting-person small{font-size:10px}}
+@media(prefers-reduced-motion:reduce){.shift-meeting-modal{animation:none}}
 </style></head><body>
 <header><div><h1>XM 2026 · STAFF & STATION DIRECTORY</h1><p>Interactive floor plan · Staff duties · Team locations</p></div><div class="tag">CAPACITY · 288 SEATS</div></header>
 <main class="layout"><section class="panel"><h2>Staff Directory</h2><input id="search" class="search" placeholder="Search staff, role or station…" aria-label="Search staff">
@@ -181,34 +188,82 @@ function selectStaff(i){selected=i;const s=staff[i];$('profile').classList.add('
 function highlight(station){const isMainStation=/^[A-F]1$/.test(station);const column=isMainStation?station[0]:null;document.querySelectorAll('.table-pin').forEach(p=>{const sameGroup=!!column&&p.dataset.station.startsWith(column);p.classList.toggle('group-active',sameGroup);p.classList.toggle('active',p.dataset.station===station)});document.querySelectorAll('.pin:not(.table-pin)').forEach(p=>p.classList.toggle('active',p.dataset.station===station));let team=staff.filter(s=>s.station===station);$('teamStrip').classList.add('show');const stationLabel=/^[A-F][1-6]$/.test(station)?`Station ${station}`:station==='CLEARING'?'Clearing Station':station==='TOILET_BUFFET'?'Restroom · Toilet & Buffet Line':station==='FOOD_TRANSFER'?'Food Transfer':station==='STAGE'?'MC · Stage':station==='SOUND SYSTEM'?'Sound System':`Station ${station}`;const groupLabel=isMainStation?` · Highlighted table group ${column}1–${column}6`:'';$('teamTitle').textContent=`${stationLabel}${groupLabel} · ${team.length} team member(s)`;const grouped={};team.forEach(s=>{const g=s.shiftGroup||'Other / To confirm';(grouped[g]??=[]).push(s)});$('teamMembers').innerHTML=Object.entries(grouped).map(([g,members])=>`<div class="team-group"><strong>${g}</strong><div class="team-members">${members.map(s=>`<span class="team-person">${s.photo?`<img src="${s.photo}" alt="${s.name}">`:''}<span><b>${s.name}</b><small>${s.role} · ${s.dept}</small></span></span>`).join('')}</div></div>`).join('')||'<span>No team assigned</span>'}
 document.querySelectorAll('.pin').forEach(p=>p.onclick=()=>{let st=p.dataset.station;highlight(st);let first=staff.findIndex(s=>s.station===st);if(first>=0)selectStaff(first)});$('search').addEventListener('input',renderList);$('locate').onclick=()=>{let s=staff[selected];if(s){$('floor').scrollIntoView({behavior:'smooth',block:'center'});highlight(s.station);}};renderDashboard();renderFilters();renderList();
 
-const announcementOverlay=document.getElementById('announcementOverlay');
-const closeAnnouncement=document.getElementById('closeAnnouncement');
-if(closeAnnouncement&&announcementOverlay){
-  closeAnnouncement.addEventListener('click',()=>announcementOverlay.remove());
-  announcementOverlay.addEventListener('click',e=>{if(e.target===announcementOverlay)announcementOverlay.remove();});
-  document.addEventListener('keydown',e=>{if(e.key==='Escape')announcementOverlay.remove();});
-}
+// Render the six designated Shift Station representatives A-F.
+document.addEventListener('DOMContentLoaded', function () {
+  const overlay = document.getElementById('shiftMeetingOverlay');
+  const roster = document.getElementById('shiftMeetingPeople');
+  const close = document.getElementById('shiftMeetingGotIt');
+  if (!overlay || !roster || !close) return;
+
+  const stationRepresentatives = [
+    {letter:'A', name:'K.AM'},
+    {letter:'B', name:'K.Tang'},
+    {letter:'C', name:'Chin'},
+    {letter:'D', name:'Fred'},
+    {letter:'E', name:'Num'},
+    {letter:'F', name:'Bee'}
+  ];
+  const escapeHtml = value => String(value ?? '').replace(/[&<>"']/g, ch =>
+    ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch])
+  );
+
+  roster.innerHTML = stationRepresentatives.map(item => {
+    const person = staff.find(candidate =>
+      candidate.name === item.name &&
+      String(candidate.station || '').startsWith(item.letter)
+    );
+    if (!person) {
+      return `<section class="shift-meeting-group">
+        <h3 class="shift-meeting-group-title">Station ${item.letter}</h3>
+        <div class="shift-meeting-person"><strong>${escapeHtml(item.name)}</strong><small>Staff record not found</small></div>
+      </section>`;
+    }
+    const name = escapeHtml(person.name);
+    const role = escapeHtml(person.role || '');
+    const dept = escapeHtml(person.dept || '');
+    const station = escapeHtml(person.station || `Station ${item.letter}`);
+    const photo = person.photo
+      ? `<img src="${person.photo}" alt="${name}">`
+      : `<span class="shift-meeting-avatar">${name.slice(0,1)}</span>`;
+    return `<section class="shift-meeting-group">
+      <h3 class="shift-meeting-group-title">Station ${item.letter}</h3>
+      <div class="shift-meeting-grid">
+        <article class="shift-meeting-person">
+          ${photo}
+          <strong>${name}</strong>
+          <small>${role}</small>
+          <small>${dept} · ${station}</small>
+        </article>
+      </div>
+    </section>`;
+  }).join('');
+
+  const dismiss = () => overlay.remove();
+  close.addEventListener('click', dismiss);
+  overlay.addEventListener('click', event => {
+    if (event.target === overlay) dismiss();
+  });
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && document.getElementById('shiftMeetingOverlay')) dismiss();
+  });
+});
 </script>
-<div class="announcement-overlay" id="announcementOverlay" role="dialog" aria-modal="true" aria-labelledby="announcementTitle">
-  <section class="announcement-modal">
-    <div class="announcement-top">
-      <div class="eyebrow">Important Announcement · ประกาศแจ้งเตือน</div>
-      <h2 id="announcementTitle">Meeting Reminder</h2>
+<div class="shift-meeting-overlay" id="shiftMeetingOverlay" role="dialog" aria-modal="true" aria-labelledby="shiftMeetingTitle">
+  <section class="shift-meeting-modal">
+    <header class="shift-meeting-head">
+      <div class="shift-meeting-eyebrow">Important Announcement · ประกาศแจ้งเตือน</div>
+      <h2 id="shiftMeetingTitle">Shift Station Team Meeting</h2>
+      <p>All team members assigned to Stations A–F are requested to attend.<br>ขอเชิญพนักงานทุกคนในกลุ่มสถานี A–F เข้าร่วมประชุม</p>
+    </header>
+    <div class="shift-meeting-info">
+      <span>◷ &nbsp; 1:00 PM (13:00 น.)</span>
+      <span>⌖ &nbsp; Meeting Room 2 (ห้องประชุม 2)</span>
     </div>
-    <div class="announcement-body">
-      <div class="announcement-lang">
-        <h3>English</h3>
-        <div class="announcement-line"><span class="symbol">◷</span><strong>4:00 PM</strong></div>
-        <div class="announcement-line"><span class="symbol">▣</span><span>Tuesday, 22 December 2026</span></div>
-        <div class="announcement-line"><span class="symbol">⌖</span><strong>Meeting Room 1</strong></div>
-      </div>
-      <div class="announcement-lang">
-        <h3>ภาษาไทย</h3>
-        <div class="announcement-line"><span class="symbol">◷</span><strong>เวลา 16.00 น.</strong></div>
-        <div class="announcement-line"><span class="symbol">▣</span><span>วันอังคารที่ 22 ธันวาคม 2569</span></div>
-        <div class="announcement-line"><span class="symbol">⌖</span><strong>ห้องประชุม 1</strong></div>
-      </div>
-      <button class="announcement-close" id="closeAnnouncement" type="button">รับทราบ / Got it</button>
+    <div class="shift-meeting-scroll">
+      <div id="shiftMeetingPeople"></div>
+    </div>
+    <div class="shift-meeting-foot">
+      <button class="shift-meeting-close" id="shiftMeetingGotIt" type="button">รับทราบ / Got it</button>
     </div>
   </section>
 </div>
