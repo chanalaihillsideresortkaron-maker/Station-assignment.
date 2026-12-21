@@ -127,6 +127,24 @@
   .service-pin{max-width:112px;min-height:22px;padding:4px 6px;font-size:7px}
 }
 @media(prefers-reduced-motion:reduce){.pin{transition:none}}
+
+/* Bilingual meeting announcement popup */
+.announcement-overlay{position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;padding:18px;background:rgba(12,27,32,.68);backdrop-filter:blur(4px)}
+.announcement-modal{position:relative;width:min(520px,100%);overflow:hidden;background:#fff;border:1px solid #d8c49b;border-radius:20px;box-shadow:0 22px 70px rgba(0,0,0,.32);animation:announceIn .28s ease-out}
+.announcement-top{padding:19px 24px;background:linear-gradient(135deg,#17343b,#285c5d);color:#fff;text-align:center}
+.announcement-top .eyebrow{font-size:12px;letter-spacing:2px;text-transform:uppercase;color:#e8cf9d;font-weight:700}
+.announcement-top h2{margin:7px 0 0;font-size:24px}
+.announcement-body{padding:24px 26px;color:#26383d}
+.announcement-lang{padding:0 0 18px;margin:0 0 18px;border-bottom:1px solid #e8ece9}
+.announcement-lang:last-of-type{border-bottom:0;margin-bottom:8px}
+.announcement-lang h3{margin:0 0 10px;color:#2b6664;font-size:16px}
+.announcement-line{display:flex;align-items:center;gap:11px;margin:9px 0;font-size:15px}
+.announcement-line .symbol{width:30px;height:30px;display:grid;place-items:center;flex:0 0 30px;background:#edf4f1;border-radius:9px;color:#245a5a;font-weight:700}
+.announcement-line strong{font-size:16px}
+.announcement-close{display:block;width:100%;border:0;border-radius:10px;padding:12px 18px;background:#1c4d50;color:white;font-size:15px;font-weight:700;cursor:pointer}
+.announcement-close:hover{background:#143b3e}
+@keyframes announceIn{from{opacity:0;transform:translateY(12px) scale(.98)}to{opacity:1;transform:translateY(0) scale(1)}}
+@media(prefers-reduced-motion:reduce){.announcement-modal{animation:none}}
 </style></head><body>
 <header><div><h1>XM 2026 · STAFF & STATION DIRECTORY</h1><p>Interactive floor plan · Staff duties · Team locations</p></div><div class="tag">CAPACITY · 288 SEATS</div></header>
 <main class="layout"><section class="panel"><h2>Staff Directory</h2><input id="search" class="search" placeholder="Search staff, role or station…" aria-label="Search staff">
@@ -162,4 +180,36 @@ function renderList(){let q=$('search').value.toLowerCase();let arr=staff.map((s
 function selectStaff(i){selected=i;const s=staff[i];$('profile').classList.add('show');const av=$('pAvatar');if(s.photo){av.src=s.photo;av.style.display='block'}else{av.removeAttribute('src');av.style.display='none'}$('pName').textContent=s.name;$('pDept').textContent=s.dept;$('pStation').textContent=(s.table?`Table ${s.table}`:(s.station==='FOOD_TRANSFER'?'Food Transfer':s.station));$('pGroup').textContent=s.shiftGroup||'Not assigned';$('pRole').textContent=s.role;$('pDuty').textContent=s.duty;$('pTeam').textContent=staff.filter(x=>x.station===s.station).map(x=>x.name).join(', ')||'Not assigned';renderList();highlight(s.station);}
 function highlight(station){const isMainStation=/^[A-F]1$/.test(station);const column=isMainStation?station[0]:null;document.querySelectorAll('.table-pin').forEach(p=>{const sameGroup=!!column&&p.dataset.station.startsWith(column);p.classList.toggle('group-active',sameGroup);p.classList.toggle('active',p.dataset.station===station)});document.querySelectorAll('.pin:not(.table-pin)').forEach(p=>p.classList.toggle('active',p.dataset.station===station));let team=staff.filter(s=>s.station===station);$('teamStrip').classList.add('show');const stationLabel=/^[A-F][1-6]$/.test(station)?`Station ${station}`:station==='CLEARING'?'Clearing Station':station==='TOILET_BUFFET'?'Restroom · Toilet & Buffet Line':station==='FOOD_TRANSFER'?'Food Transfer':station==='STAGE'?'MC · Stage':station==='SOUND SYSTEM'?'Sound System':`Station ${station}`;const groupLabel=isMainStation?` · Highlighted table group ${column}1–${column}6`:'';$('teamTitle').textContent=`${stationLabel}${groupLabel} · ${team.length} team member(s)`;const grouped={};team.forEach(s=>{const g=s.shiftGroup||'Other / To confirm';(grouped[g]??=[]).push(s)});$('teamMembers').innerHTML=Object.entries(grouped).map(([g,members])=>`<div class="team-group"><strong>${g}</strong><div class="team-members">${members.map(s=>`<span class="team-person">${s.photo?`<img src="${s.photo}" alt="${s.name}">`:''}<span><b>${s.name}</b><small>${s.role} · ${s.dept}</small></span></span>`).join('')}</div></div>`).join('')||'<span>No team assigned</span>'}
 document.querySelectorAll('.pin').forEach(p=>p.onclick=()=>{let st=p.dataset.station;highlight(st);let first=staff.findIndex(s=>s.station===st);if(first>=0)selectStaff(first)});$('search').addEventListener('input',renderList);$('locate').onclick=()=>{let s=staff[selected];if(s){$('floor').scrollIntoView({behavior:'smooth',block:'center'});highlight(s.station);}};renderDashboard();renderFilters();renderList();
-</script></body></html>
+
+const announcementOverlay=document.getElementById('announcementOverlay');
+const closeAnnouncement=document.getElementById('closeAnnouncement');
+if(closeAnnouncement&&announcementOverlay){
+  closeAnnouncement.addEventListener('click',()=>announcementOverlay.remove());
+  announcementOverlay.addEventListener('click',e=>{if(e.target===announcementOverlay)announcementOverlay.remove();});
+  document.addEventListener('keydown',e=>{if(e.key==='Escape')announcementOverlay.remove();});
+}
+</script>
+<div class="announcement-overlay" id="announcementOverlay" role="dialog" aria-modal="true" aria-labelledby="announcementTitle">
+  <section class="announcement-modal">
+    <div class="announcement-top">
+      <div class="eyebrow">Important Announcement · ประกาศแจ้งเตือน</div>
+      <h2 id="announcementTitle">Meeting Reminder</h2>
+    </div>
+    <div class="announcement-body">
+      <div class="announcement-lang">
+        <h3>English</h3>
+        <div class="announcement-line"><span class="symbol">◷</span><strong>4:00 PM</strong></div>
+        <div class="announcement-line"><span class="symbol">▣</span><span>Tuesday, 22 December 2026</span></div>
+        <div class="announcement-line"><span class="symbol">⌖</span><strong>Meeting Room 1</strong></div>
+      </div>
+      <div class="announcement-lang">
+        <h3>ภาษาไทย</h3>
+        <div class="announcement-line"><span class="symbol">◷</span><strong>เวลา 16.00 น.</strong></div>
+        <div class="announcement-line"><span class="symbol">▣</span><span>วันอังคารที่ 22 ธันวาคม 2569</span></div>
+        <div class="announcement-line"><span class="symbol">⌖</span><strong>ห้องประชุม 1</strong></div>
+      </div>
+      <button class="announcement-close" id="closeAnnouncement" type="button">รับทราบ / Got it</button>
+    </div>
+  </section>
+</div>
+</body></html>
