@@ -404,6 +404,71 @@ body{background:linear-gradient(180deg,#f4f7f6 0%,#eaf0ee 100%);color:var(--ink)
   background:linear-gradient(145deg,#347f79 0%,#174d53 100%)!important;
   color:#fff!important;
 }
+
+/* Click a staff member's name to reveal the complete station roster. */
+.profile-name-trigger{
+  appearance:none;border:0;background:transparent;padding:0;margin:0;
+  color:var(--navy);font:inherit;font-size:16px;font-weight:800;line-height:1.2;
+  text-align:left;cursor:pointer;border-bottom:1px dotted rgba(71,123,120,.65);
+}
+.profile-name-trigger::after{content:"⌄";display:inline-block;margin-left:7px;color:var(--teal);font-size:13px;transition:transform .18s ease}
+.profile-name-trigger[aria-expanded="true"]::after{transform:rotate(180deg)}
+.profile-name-trigger:focus-visible{outline:2px solid #c6a66b;outline-offset:3px;border-radius:3px}
+.profile-name-hint{margin-top:4px;color:#81908f;font-size:9px;letter-spacing:.1px}
+/* Station roster: grouped shift sections with compact photo-and-name cards */
+.station-roster-panel{margin:13px 0 14px;padding:12px 10px;border:1px solid #dce7e2;border-radius:12px;background:#f1f6f4}
+.station-roster-panel[hidden]{display:none!important}
+.station-roster-head{display:flex;align-items:center;justify-content:flex-start;gap:8px;margin:0 0 11px;padding:0 1px}
+.station-roster-eyebrow{display:none}
+.station-roster-head h4{margin:0;color:#394a49;font-size:12px;font-weight:800;line-height:1.35;letter-spacing:.05px}
+.station-roster-count{display:none}
+.station-roster-list{display:block}
+.station-roster-group{margin:0 0 12px}
+.station-roster-group:last-child{margin-bottom:0}
+.station-roster-group-title{margin:0 0 5px;color:#477b72;font-size:10px;font-weight:800;line-height:1.35}
+.station-roster-group-members{display:flex;flex-wrap:wrap;align-items:flex-start;gap:7px}
+.station-member{flex:0 1 142px;min-width:0;min-height:57px;display:flex;align-items:center;gap:6px;padding:5px 6px;border:1px solid #d7e0dc;border-radius:10px;background:#fff;color:#263b3d;text-align:left;cursor:pointer;box-shadow:0 1px 2px rgba(25,55,50,.035)}
+.station-member:hover,.station-member:focus-visible{border-color:#83aaa0;background:#fbfdfc;outline:none;box-shadow:0 0 0 2px rgba(71,123,114,.12)}
+.station-member-avatar{width:32px;height:42px;flex:none;display:grid;place-items:center;object-fit:cover;border-radius:6px;background:#e5efea;color:#315f57;font-size:11px;font-weight:800}
+.station-member-meta{display:block;min-width:0;flex:1;padding:5px 7px;border:1px solid #e0e5e2;border-radius:18px;background:#fff}
+.station-member-meta strong{display:block;overflow-wrap:anywhere;font-size:10px;line-height:1.2;color:#354443;font-weight:800}
+.station-member-meta small{display:block;margin-top:2px;overflow-wrap:anywhere;color:#77817f;font-size:8px;line-height:1.15}
+.station-member-table{display:none}
+.station-roster-empty{padding:12px;text-align:center;color:#788987;font-size:10px}
+@media(max-width:520px){.station-roster-panel{padding:11px 9px}.station-roster-head h4{font-size:11px}.station-roster-group-title{font-size:10px}.station-roster-group-members{gap:6px}.station-member{flex-basis:calc(50% - 3px);padding:4px;gap:5px;min-height:54px}.station-member-avatar{width:29px;height:39px}.station-member-meta{padding:4px 6px}.station-member-meta strong{font-size:9px}.station-member-meta small{font-size:7px}}
+
+
+/* Station members occupy the open directory area below the selected staff profile. */
+.panel > .station-roster-panel{
+  width:100%;
+  margin:14px 0 2px;
+  padding:13px 12px 12px;
+  background:linear-gradient(180deg,#f2f7f5 0%,#f7faf8 100%);
+  border:1px solid #dce7e2;
+  border-radius:14px;
+  box-shadow:0 4px 14px rgba(27,61,55,.045);
+}
+.panel > .station-roster-panel .station-roster-head h4{
+  font-size:12px;
+  color:#354b49;
+}
+.panel > .station-roster-panel .station-roster-group-title{
+  font-size:10px;
+  letter-spacing:.1px;
+}
+.panel > .station-roster-panel .station-member{
+  flex:0 1 142px;
+}
+@media(max-width:520px){
+  .panel > .station-roster-panel{margin-top:12px;padding:11px 9px 10px}
+  .panel > .station-roster-panel .station-member{flex-basis:calc(50% - 3px)}
+}
+
+
+/* Ensure uploaded staff photos render as images inside each station member card. */
+img.station-member-avatar{display:block;object-fit:cover;width:32px;height:42px;flex:none;border-radius:6px;background:#e5efea}
+@media(max-width:520px){img.station-member-avatar{width:29px;height:39px}}
+
 </style></head><body>
 <header class="site-header">
   <div class="brand-block">
@@ -419,7 +484,25 @@ body{background:linear-gradient(180deg,#f4f7f6 0%,#eaf0ee 100%);color:var(--ink)
 </header>
 <main class="layout"><section class="panel"><h2>Staff Directory</h2><input id="search" class="search" placeholder="Search staff, role or station…" aria-label="Search staff">
 <div class="dept-dashboard" id="deptDashboard"></div><div class="filter-label">Department Filter</div><div class="filters" id="filters"></div><p class="count" id="count"></p><div class="staff-list" id="staffList"></div>
-<div class="profile" id="profile"><div class="profile-top"><img class="avatar photo" id="pAvatar" alt="Staff photo" src=""><div><h3 id="pName"></h3><div class="sub" id="pDept"></div></div></div><dl><dt>Station</dt><dd id="pStation"></dd><dt>Shift Group</dt><dd id="pGroup"></dd><dt>Position</dt><dd id="pRole"></dd><dt>Responsibilities</dt><dd class="duty" id="pDuty"></dd><dt>Team</dt><dd id="pTeam"></dd></dl><button class="action" id="locate">Locate on Floor Plan</button></div>
+<div class="profile" id="profile">
+  <div class="profile-top">
+    <img class="avatar photo" id="pAvatar" alt="Staff photo" src="">
+    <div class="profile-name-wrap">
+      <h3><button type="button" id="pName" class="profile-name-trigger" aria-expanded="false" aria-controls="stationRosterPanel">Staff name</button></h3>
+      <div class="sub" id="pDept"></div>
+      <div class="profile-name-hint">Station member photos and shift groups appear below when you select a staff member</div>
+    </div>
+  </div>
+  <dl><dt>Station</dt><dd id="pStation"></dd><dt>Shift Group</dt><dd id="pGroup"></dd><dt>Position</dt><dd id="pRole"></dd><dt>Responsibilities</dt><dd class="duty" id="pDuty"></dd><dt>Team</dt><dd id="pTeam"></dd></dl>
+  <button class="action" id="locate">Locate on Floor Plan</button>
+</div>
+  <section class="station-roster-panel" id="stationRosterPanel" hidden aria-live="polite">
+    <div class="station-roster-head">
+      <div><div class="station-roster-eyebrow">TEAM DIRECTORY</div><h4 id="stationRosterTitle">Station members</h4></div>
+      <span class="station-roster-count" id="stationRosterCount"></span>
+    </div>
+    <div class="station-roster-list" id="stationRosterList"></div>
+  </section>
 </section>
 <section class="map-panel">
   <div class="map-head">
@@ -468,7 +551,43 @@ function renderDashboard(){const counts=depts.filter(d=>d!=='All').map(d=>({d,n:
 function renderFilters(){$('filters').innerHTML=depts.map(d=>`<button class="${active===d?'active':''}" data-dept="${d}">${d}</button>`).join('');document.querySelectorAll('[data-dept]').forEach(b=>b.onclick=()=>{active=b.dataset.dept;renderFilters();renderList()})}
 function avatarMarkup(s,cls='avatar'){return s.photo?`<img class="${cls} photo" src="${s.photo}" alt="${s.name}">`:`<span class="${cls}">${initials(s.name)}</span>`}
 function renderList(){let q=$('search').value.toLowerCase();let arr=staff.map((s,i)=>({...s,i})).filter(s=>(active==='All'||s.dept===active)&&[s.name,s.dept,s.role,s.station,s.duty,s.shiftGroup].join(' ').toLowerCase().includes(q));$('count').textContent=`${arr.length} staff shown · ${staff.length} total records`;$('staffList').innerHTML=arr.length?arr.map(s=>`<button class="staff ${selected===s.i?'selected':''}" data-person="${s.i}">${avatarMarkup(s)}<span class="staff-meta"><strong>${s.name}</strong><small>${s.role} · ${s.table||s.station}</small></span><span class="dept">${s.dept}</span></button>`).join(''):'<div class="empty">No staff found.</div>';document.querySelectorAll('[data-person]').forEach(b=>b.onclick=()=>selectStaff(+b.dataset.person))}
-function selectStaff(i){selected=i;const s=staff[i];$('profile').classList.add('show');const av=$('pAvatar');if(s.photo){av.src=s.photo;av.style.display='block'}else{av.removeAttribute('src');av.style.display='none'}$('pName').textContent=s.name;$('pDept').textContent=s.dept;$('pStation').textContent=(s.table?`Table ${s.table}`:(s.station==='FOOD_TRANSFER'?'Food Transfer':s.station));$('pGroup').textContent=s.shiftGroup||'Not assigned';$('pRole').textContent=s.role;$('pDuty').textContent=s.duty;$('pTeam').textContent=staff.filter(x=>x.station===s.station).map(x=>x.name).join(', ')||'Not assigned';renderList();highlight(s.station);}
+function stationMemberRecords(station){
+  const match=/^([A-F])[1-6]$/.exec(station||'');
+  if(match){return staff.map((member,index)=>({member,index})).filter(({member})=>/^[A-F][1-6]$/.test(member.station||'')&&member.station[0]===match[1]);}
+  return staff.map((member,index)=>({member,index})).filter(({member})=>member.station===station);
+}
+function safeRosterText(value){return String(value??'').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));}
+function renderStationRoster(station,table){
+  const panel=$('stationRosterPanel');
+  const match=/^([A-F])[1-6]$/.exec(station||'');
+  const members=stationMemberRecords(station);
+  const label=match?`Station ${match[1]}`:(station==='FOOD_TRANSFER'?'Food Transfer':station==='ENTRANCE'?'Entrance':station==='ORDER CHECKER'?'Order Checker':station==='TOILET_BUFFET'?'Toilet & Buffet Line':station==='SOUND SYSTEM'?'Sound System':station||'Station');
+  const tableLabel=table||station||'';
+  $('stationRosterTitle').textContent=match
+    ? `${label} · Table ${tableLabel} · ${members.length} team member(s)`
+    : `${label} · ${members.length} team member(s)`;
+  $('stationRosterCount').textContent='';
+
+  const grouped=new Map();
+  members.forEach(record=>{
+    const group=record.member.shiftGroup||'Other / To confirm';
+    if(!grouped.has(group)) grouped.set(group,[]);
+    grouped.get(group).push(record);
+  });
+
+  $('stationRosterList').innerHTML=members.length?[...grouped.entries()].map(([group,records])=>{
+    const cards=records.map(({member,index})=>{
+      const photo=member.photo
+        ? `<img class="station-member-avatar" src="${member.photo}" alt="${safeRosterText(member.name)}">`
+        : `<span class="station-member-avatar">${safeRosterText(initials(member.name))}</span>`;
+      return `<button type="button" class="station-member" data-roster-person="${index}" aria-label="View ${safeRosterText(member.name)} profile">${photo}<span class="station-member-meta"><strong>${safeRosterText(member.name)}</strong><small>${safeRosterText(member.role||'')} · ${safeRosterText(member.dept||'')}</small></span></button>`;
+    }).join('');
+    return `<section class="station-roster-group"><h5 class="station-roster-group-title">${safeRosterText(group)}</h5><div class="station-roster-group-members">${cards}</div></section>`;
+  }).join(''):'<div class="station-roster-empty">No team members assigned.</div>';
+
+  document.querySelectorAll('[data-roster-person]').forEach(button=>button.onclick=()=>selectStaff(+button.dataset.rosterPerson,true));
+}
+function selectStaff(i,keepRosterOpen=true){selected=i;const s=staff[i];$('profile').classList.add('show');const av=$('pAvatar');if(s.photo){av.src=s.photo;av.style.display='block'}else{av.removeAttribute('src');av.style.display='none'}$('pName').textContent=s.name;$('pName').setAttribute('aria-expanded',String(Boolean(keepRosterOpen)));$('pDept').textContent=s.dept;$('pStation').textContent=(s.table?`Table ${s.table}`:(s.station==='FOOD_TRANSFER'?'Food Transfer':s.station));$('pGroup').textContent=s.shiftGroup||'Not assigned';$('pRole').textContent=s.role;$('pDuty').textContent=s.duty;$('pTeam').textContent=staff.filter(x=>x.station===s.station).map(x=>x.name).join(', ')||'Not assigned';renderStationRoster(s.station,s.table||s.station);$('stationRosterPanel').hidden=!keepRosterOpen;renderList();highlight(s.station);}
 function highlight(station){
   // Selecting any table highlights the complete A–F station set (e.g. A1–A6).
   const match = /^([A-F])[1-6]$/.exec(station);
@@ -572,7 +691,7 @@ const totalSeatMarkers = Object.values(referenceGuestDots).reduce((sum, seats) =
 if ($('tableCount')) $('tableCount').textContent = totalTables;
 if ($('seatCount')) $('seatCount').textContent = totalTables * 8;
 if ($('reservedCount')) $('reservedCount').textContent = totalSeatMarkers;
-document.querySelectorAll('.pin').forEach(p=>p.onclick=()=>{let st=p.dataset.station;highlight(st);let first=staff.findIndex(s=>s.station===st);if(first>=0)selectStaff(first)});$('search').addEventListener('input',renderList);$('locate').onclick=()=>{let s=staff[selected];if(s){$('floor').scrollIntoView({behavior:'smooth',block:'center'});highlight(s.station);}};renderDashboard();renderFilters();renderList();
+document.querySelectorAll('.pin').forEach(p=>p.onclick=()=>{let st=p.dataset.station;highlight(st);let first=staff.findIndex(s=>s.station===st);if(first>=0)selectStaff(first)});$('search').addEventListener('input',renderList);$('locate').onclick=()=>{let s=staff[selected];if(s){$('floor').scrollIntoView({behavior:'smooth',block:'center'});highlight(s.station);}};$('pName').onclick=()=>{const panel=$('stationRosterPanel');panel.hidden=!panel.hidden;$('pName').setAttribute('aria-expanded',String(!panel.hidden));};renderDashboard();renderFilters();renderList();
 
 // Render the six designated Shift Station representatives A-F.
 document.addEventListener('DOMContentLoaded', function () {
