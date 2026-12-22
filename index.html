@@ -787,39 +787,39 @@ function highlight(station){
 // Seat orientation follows the printed table icons: 1=top, 2=upper-left, 3=left,
 // 4=lower-left, 5=bottom, 6=lower-right, 7=right, 8=upper-right.
 const referenceGuestDots = {
-  A1:{1:'blue',2:'blue',3:'yellow',4:'yellow',5:'yellow'},
-  B1:{1:'red',2:'red',3:'blue',4:'blue',5:'blue'},
+  A1:{2:'blue',3:'yellow',4:'yellow',5:'yellow',7:'red',8:'red'},
+B1:{1:'red',2:'red',3:'blue',4:'blue',5:'blue',7:'red',8:'red'},
   C1:{1:'green',2:'blue',3:'blue',4:'yellow',5:'grey',6:'grey',7:'grey',8:'green'},
   D1:{1:'blue',2:'blue',3:'blue',4:'blue',5:'blue',6:'blue',7:'blue',8:'blue'},
 
   E1:{1:'green',2:'yellow',3:'red',4:'red',5:'blue',6:'blue',7:'red',8:'green'},
   F1:{1:'yellow',8:'yellow',2:'blue',3:'blue',4:'blue',5:'green',6:'green',7:'green'},
 
-  A2:{1:'green',2:'green',8:'green'},
-  B2:{1:'blue',2:'blue',3:'blue',4:'blue',5:'blue',6:'blue',7:'blue',8:'blue'},
-  C2:{1:'red',2:'yellow',3:'red',4:'blue',8:'red'},
+  A2:{1:'green',2:'green',8:'green',7:'green',6:'green',5:'red',3:'yellow',4:'yellow'},
+B2:{1:'blue',2:'blue',3:'yellow',4:'yellow',5:'red',6:'green',7:'green',8:'blue'},
+  C2:{1:'red',2:'yellow',3:'red',4:'blue',8:'red',7:'red'},
   D2:{1:'red',2:'red',3:'red',4:'red',5:'grey',6:'green',7:'green',8:'green'},
 
   E2:{1:'red',2:'red',3:'yellow',4:'grey',5:'yellow',6:'yellow',7:'yellow',8:'red'},
   F2:{1:'red',8:'red',7:'red',2:'green',3:'green',5:'red',6:'blue'},
 
-  A3:{2:'blue',3:'blue'},
-  B3:{1:'red',2:'red'},
-  C3:{1:'green',2:'green',5:'red',6:'blue'},
+  A3:{2:'blue',3:'blue',7:'blue',4:'grey',5:'grey',6:'grey'},
+B3:{1:'red',2:'red',4:'yellow',5:'yellow',6:'yellow',8:'blue'},
+  C3:{1:'green',2:'green',5:'red',6:'blue',7:'grey',8:'grey'},
   D3:{1:'green',2:'green',3:'yellow',4:'yellow',7:'green',8:'green'},
 
   E3:{1:'green',2:'green',3:'blue',4:'blue',5:'red',8:'green'},
   F3:{1:'green',8:'green',2:'blue',3:'blue',7:'grey',6:'blue'},
 
-  A4:{2:'red',3:'green',4:'yellow'},
-  B4:{1:'blue'},
+  A4:{2:'red',3:'green',4:'yellow',1:'yellow',8:'yellow'},
+B4:{1:'blue',4:'blue',5:'yellow',6:'grey'},
   C4:{1:'yellow',2:'yellow',7:'yellow',8:'yellow'},
-  D4:{1:'yellow',2:'yellow',5:'blue',6:'green'},
+  D4:{1:'yellow',2:'yellow',5:'blue',6:'green',7:'blue',8:'blue'},
   E4:{1:'grey',2:'grey',6:'blue',7:'blue',8:'blue'},
-  F4:{7:'blue',8:'blue',1:'grey',2:'grey',6:'blue'},
+  F4:{7:'blue',8:'blue'},
 
-  A5:{2:'yellow',3:'yellow'},
-  B5:{1:'blue',2:'blue',3:'blue',4:'blue',5:'blue'},
+  A5:{1:'red',2:'yellow',3:'yellow',4:'red',5:'red',6:'red',7:'red',8:'red'},
+B5:{1:'blue',2:'blue',3:'blue',4:'blue',5:'blue',6:'green',7:'green',8:'green'},
   C5:{1:'red',2:'red'},
   D5:{1:'blue',2:'blue'},
   E5:{1:'grey',8:'grey'},
