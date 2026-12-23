@@ -383,6 +383,15 @@ body{background:linear-gradient(180deg,#f4f7f6 0%,#eaf0ee 100%);color:var(--ink)
 .seat-number.reserved.yellow{color:#27383a;text-shadow:none;border-color:#fff}
 .seat-number.reserved.grey,.seat-number.reserved.white{color:#fff}
 .seat-number.room-colored{background:var(--seat-color);color:var(--seat-text-color);border:2px solid #fff;text-shadow:none;box-shadow:0 2px 6px rgba(17,44,47,.27),0 0 0 1px rgba(22,52,54,.25)}
+.seat-number.wine-booked::after{content:'🍷';position:absolute;right:-9px;top:-9px;display:grid;place-items:center;width:13px;height:13px;border-radius:50%;background:#fff;border:1px solid #d8c49b;box-shadow:0 1px 3px rgba(0,0,0,.25);font-size:9px;line-height:1;z-index:9;pointer-events:none}
+.seat-number.birthday-booked::before{content:'🎂';position:absolute;left:-9px;top:-9px;display:grid;place-items:center;width:14px;height:14px;border-radius:50%;background:#fff;border:1px solid #e7c5d0;box-shadow:0 1px 3px rgba(0,0,0,.2);font-size:9px;line-height:1;z-index:9;pointer-events:none}
+.wine-guide-icon{display:inline-grid;place-items:center;width:19px;height:19px;border:1px solid #d8c49b;border-radius:50%;background:#fff;font-style:normal;font-size:12px;line-height:1}
+.wine-list-label{display:inline-flex;align-items:center;gap:4px;padding:3px 7px;border:1px solid #ead8b7;border-radius:12px;background:#fff8eb;color:#855b20;font-size:10px;font-weight:800;white-space:nowrap}
+.wine-list-none{color:#a5afaa}
+.seat-room-wine{margin:3px auto 12px;padding:7px 10px;width:fit-content;max-width:100%;border-radius:10px;background:#f1f4f2;color:#788784;font-size:12px;font-weight:700;overflow-wrap:anywhere}
+.seat-room-wine.has-wine{background:#fff4df;border:1px solid #ecd5a8;color:#8a5c20}
+.seat-room-special{display:none;margin:0 auto 10px;padding:8px 11px;width:fit-content;max-width:100%;border:1px solid #e7d7a6;border-radius:10px;background:#fff9e9;color:#775b27;font-size:12px;font-weight:800;line-height:1.4;overflow-wrap:anywhere}
+.seat-room-special.has-special{display:block}
 .seat-number:focus-visible{outline:3px solid #173f45;outline-offset:3px;z-index:12}
 .footer{margin-top:4px;color:#718587;font-size:10px}
 @media(max-width:980px){.floor{width:100%;min-width:760px}.map-scroll{overflow:auto}}
@@ -657,6 +666,7 @@ img.station-member-avatar{
 .room-list-room{display:inline-flex;align-items:center;gap:7px;font-weight:850;font-variant-numeric:tabular-nums;color:#233f43}
 .room-list-swatch{display:inline-block;width:11px;height:11px;flex:none;border:1px solid rgba(15,35,38,.18);border-radius:50%}
 .room-list-empty{padding:18px!important;text-align:center!important;color:#85928f}
+.room-list-note{display:inline-block;padding:3px 7px;border:1px solid #e7d7a6;border-radius:10px;background:#fff9e9;color:#775b27;font-size:10px;font-weight:750;white-space:normal}
 @media(max-width:600px){.room-list-details{padding:9px 12px}.room-list-scroll{max-height:360px}.room-list-table th,.room-list-table td{padding:7px 8px}}
 
 .room-color-details{padding:9px 20px;background:#fff;border-bottom:1px solid #e0e9e5;color:#40595c}
@@ -776,6 +786,7 @@ img.station-member-avatar{
     <span class="seat-guide-title">SEAT GUIDE</span>
     <span class="seat-guide-item"><i class="seat-guide-chip available">1</i> Available / no marker</span>
     <span class="seat-guide-item"><i class="seat-guide-chip reserved">1</i> Same colour = same room number</span>
+    <span class="seat-guide-item"><i class="wine-guide-icon">🍷</i> Wine reserved</span>
     <span class="seat-guide-note">Numbers 1–8 are displayed at each seat position.</span>
   </div>
   <details class="room-color-details">
@@ -790,7 +801,7 @@ img.station-member-avatar{
     </div>
     <div class="room-list-scroll">
       <table class="room-list-table" aria-label="Booked rooms grouped by table and seat">
-        <thead><tr><th>Seat</th><th>Room No.</th><th>Guest Name</th></tr></thead>
+        <thead><tr><th>Seat</th><th>Room No.</th><th>Guest Name</th><th>Wine</th><th>Details</th></tr></thead>
         <tbody id="roomListBody"></tbody>
       </table>
     </div>
@@ -935,6 +946,16 @@ B5:{1:'blue',2:'blue',3:'blue',4:'blue',5:'blue',6:'green',7:'green',8:'green'},
 // F1 Seat 2-4 share room 3212; only explicitly written seat/room assignments are included.
 const referenceGuestRooms = {"A1":{"1":"3609","2":"3609","3":"2603","4":"2603","5":"2603","7":"2309","8":"2309"},"A2":{"1":"3513","2":"3516","3":"2105","4":"2105","5":"2404","6":"2404","7":"2404","8":"3516"},"A3":{"1":"1701","2":"1506","3":"1506","4":"3510","5":"3510","6":"3510","8":"1701"},"A4":{"1":"3515","2":"3216","3":"3216","4":"3216","8":"3515"},"A5":{"1":"3704","2":"2702","3":"2702","4":"3703","5":"3703","6":"2503","7":"2503","8":"3704"},"B1":{"1":"2703","2":"2703","3":"3316","4":"3316","5":"3316","6":"3415","7":"3415"},"B2":{"1":"2104","2":"2104","3":"2104","4":"2103","5":"2103","6":"1105","7":"1105","8":"1105"},"B3":{"1":"1206","2":"1206","4":"1103","5":"1103","6":"1103","8":"2405"},"B4":{"1":"2707","2":"3206","3":"3206","4":"2306","5":"2306","6":"2306"},"B5":{"1":"3201","2":"3201","3":"3201","4":"3203","5":"3203","6":"1401","7":"1401","8":"1401"},"C1":{"1":"3404","2":"3315","3":"3315","4":"3714","5":"3714","6":"2202","7":"2202","8":"3404"},"C2":{"1":"1504","2":"1504","3":"3603","4":"3603","7":"3106","8":"3106"},"C3":{"1":"2301","2":"2301","3":"3102","4":"3102","5":"3314","6":"3314","7":"1404","8":"1404"},"C4":{"1":"3604","2":"3604","3":"1505","4":"1505","5":"1505","6":"1505","7":"3602","8":"3602"},"C5":{"1":"2708","2":"2708"},"D1":{"1":"1304","3":"2302","4":"2302","5":"3311","6":"3311","7":"2501","8":"2501"},"D2":{"1":"1706","2":"1706","3":"1706","4":"1706","5":"3402","6":"1301","7":"1301","8":"1301"},"D3":{"1":"1305","2":"1305","3":"3606","4":"3606","7":"2706","8":"2706"},"D4":{"1":"1601","2":"1601","5":"3612","6":"3612","7":"3509","8":"3509"},"D5":{"1":"2304","2":"2304","3":"3309","4":"3309"},"E1":{"1":"3405","2":"2604","3":"2303","4":"2303","5":"3414","6":"3414","7":"3409","8":"3405"},"E2":{"1":"3506","2":"3506","3":"3514","4":"3514","5":"2404","6":"2404","7":"2404","8":"3506"},"E3":{"1":"1102","2":"1104","3":"1205","4":"1205","5":"1205","7":"3416","8":"1104"},"E4":{"1":"3716","2":"3716","6":"1402","7":"1402","8":"1402"},"E5":{"1":"3616","8":"3616"},"F1":{"1":"1306","2":"3212","3":"3212","4":"3212","5":"1702","6":"1702","7":"1702","8":"1306"},"F2":{"1":"1503","4":"2201","5":"3707","6":"3707","7":"3611","8":"3611"},"F3":{"1":"1605","2":"3410","3":"3410","6":"3305","7":"3305","8":"1605"},"F4":{"1":"1604","2":"1604","3":"1302","4":"1302","5":"2305","6":"1302","7":"1705","8":"1705"},"F5":{"1":"2505","8":"2505"}};
 const referenceGuestNames = {"A1":{"1":"BYKOV, Mr. EVGENII","2":"KSENIIA FILIPPOVA","3":"MARIIANA ABDULLAEVA","4":"LINA ABDULLAEVA","5":"DARIA ZHEMAITIS","7":"ALEKSANDR ARTAMONOV","8":"SVETLANA ARTAMONOVA"},"A2":{"1":"NATHALIE JOHANNESSEN NALUM","2":"ANDERS MARTIN NALUM","3":"ANDREW DERRICK BENNETT","4":"MITCH ALLYSA CASTROJO","5":"MISS LIUDMILA LADYNSKAIA","6":"MR. DENIS SHELUDKO","7":"MISS TATIANA SHELUDKO","8":"HEIDI JOHANNESSEN"},"A3":{"1":"MR. KUZNERTSOV IVAN","2":"MISS MARTNA AMELCHINKO","3":"MISS MARTNA AMELCHINKO","4":"MR. PETR ANTONOV","5":"ANASTASIIA ANTONOVA","6":"MISS NATALIIA ANTONOVA","8":"MS.EKATERINA lOGACHEVA"},"A4":{"1":"Ms.TAMAGNINI VIOLA","2":"MR. DANIIL KOLDAEV","3":"MR. MIKHAIL KOLDAEV","4":"MISS ANASTASIIA KOLDAEVA","8":"MR.DAVIDE LACO"},"A5":{"1":"MR.SCHEAB RUDOLF","2":"MR. VASILII ORLOV","3":"MISS NATALIA ORLOVA","4":"LENA SOFIA FRITZ","5":"MRS.FRITZ LYDIA","6":"MR.NIK LUIS FRITZ","7":"MR.FRITZ MAXLUCA","8":"MS.VALENTINA SAUER"},"B1":{"1":"MR. ALEKSANDR NEDOBEZHKIN","2":"MISS LARISA NEDOBEZHKINA","3":"MR. RASHID SHABALIN","4":"MR. ILYAS KHARSANOV","5":"MR. KHUSSEN SHABALIN","6":"MISS ANASTASIIA KAMNEVA","7":"MR. ANDREI POTAPOV"},"B2":{"1":"MISS KATA HORVAT","2":"MR. ADRIAN JENO HORVAT","3":"GIRL SZOFI HORVAT","4":"MISS DORA GRUBER HARASZTI","5":"MR. TAMAS GRUBER","6":"MISS EDIT SZILVIA VADAL","7":"MR. JOZSEF ILLES","8":"MR. OLIVER ILLES"},"B3":{"1":"MR. SERGEI CHEREPANOV","2":"MISS ELENA DMITRIEVA","4":"MR. MICHAEL HOLT","5":"MISS CAROLINE HOLT","6":"IVAN BRANDAN MICHAEL HOLT","8":"Ms.AGISHEVA ANNA"},"B4":{"1":"MR. SERGEI SHLIAKHTIN","2":"MISS ANDREA GUTIERREZ HERRERA","3":"MISS KARINA HERNANDEZ HERRERA","4":"MR. DMITRII PRONCHATOV","5":"GIRL ANASTASIIA PRONCHATOVA","6":"MISS NADEZHDA PRONCHATOVA"},"B5":{"1":"MISS OKSANA SHESTOPALOVA","2":"OLGA GONCHAROVA","3":"KONSTANTIN GONCHAROV","4":"Mr. DAMIR GONCHAROV","5":"Mr. DEMID GONCHAROV","6":"MR. PAVEL YAKUSHIN","7":"GIRL KSENIIA IAKUSHINA","8":"MS.EKATERINA YAKUSHINA"},"C1":{"1":"MR. MAKSIM LYSENKO","2":"MISS EKATERINA DRACHENINA","3":"MR.SERGEI LAPERDIN","4":"MISS OLGA DOTSENKO","5":"MR. BOGDAN DOTSENKO","6":"MISS LIUBOV LOGVINOVA","7":"MISS NADEZHDA LOGVINOVA","8":"MISS ELENA RIABOVA"},"C2":{"1":"MISS ELIZAVETA SYCHENOVA","2":"MISS ANGELINA KIRICHENKO","3":"MISS IRINA VASILEVSKAIA","4":"MISS IRINA KOGAN","7":"MR. NIKITA BUDIN","8":"MISS ALEKSANDRA GRINCHENKO"},"C3":{"1":"MISS ANASTASIIA PITIAKOVA","2":"MR. ALEKSANDR PTTTAKOV","3":"MR. TIMUR PIGAREV","4":"MR. TIMUR PIGAREV","5":"MISS DINARA SAITGAREEVA","6":"MISS LULU LUKAREVSKAYA","7":"MR. ALEKSEI KHASIPOV","8":"MISS RIMMA MINNIKHANOVA"},"C4":{"1":"MR.SHULTS ALEH","2":"MR.VENIYAMIN BALUYEU","3":"MR. OLEG ALEKSEEV","4":"MISS ALINA ALEKSEEVA","7":"MR.RAMAN TRATSIAKOU","8":"MR.MAKSIM ZHALUDOK"},"C5":{"1":"MISS ANNA TRUSHNIKOVA","2":"MISS ANNA TRUSHNIKOVA"},"D1":{"1":"MISS LILIANA RACASAN","3":"MR. LUCIAN ANDREI STEFANESCU","4":"MISS ADRIANA STEFANESCU","5":"MR. CRISTIAN FLORIN FAZACAS","6":"MISS IOANA ALEXANDRA FAZACAS","7":"Stefanescu Juliamaria"},"D2":{"1":"MR. ANDREI OSIPOV","2":"BOY DEMID OSIPOV","3":"GIRL DOMINIKA OSIPOVA","4":"GIRL DOMINIKA OSIPOVA","5":"MR. DZIMITRY SILIVEISTRAU","6":"MISS ALINA SPARYSH","7":"BOY IHAR SPARYSH","8":"MR. YAUHENI SPARYSH"},"D3":{"1":"MISS EVGENIIA IURCHENKO","2":"MR. VLADIMIR GORCHAKOV","3":"MRS.PLISHKEVICH VALERIIA","4":"MR.MIKHAIL PLIASHKEVICH","7":"MR. VADIM RUMIANTSEV","8":"MISS LTLIIA GIMADEEVA"},"D4":{"1":"MISS VIKTORIIA PICHUSHKINA","2":"MISS VIKTORIIA PICHUSHKINA","5":"MR. DMITRII KONDRASHIN","6":"MR. DMITRII KONDRASHIN","7":"MISS OLGA KOROBKOVA","8":"MISS ALEKSANDRA KOROBKOVA"},"D5":{"1":"MR. MARAT AMIROV","2":"MISS IULIIA AMIROVA","3":"MR. MARCO CEDRI","4":"MISS ANNA PERON"},"E1":{"1":"MR.KASHIGIN SERGEI","2":"MISS VERA IURCHENKO","3":"MISS VERA IURCHENKO","4":"MISS SOL AH YOO","5":"MISS HENRIETTE RITVA BAGGE FUGLSBJERG","6":"MR. FLEMMENG MOON FUGLSBJERG RASMUSSEN","7":"MR. DMITRII LISIANSKII","8":"MS.ELIZAVETA KASHIGINA"},"E2":{"1":"MISS IRINA NOVIKOVA","2":"MR. VIACHESLAV NOVIKOV","3":"MS.TATSIANA SVETAHOR","4":"MR.MIKITA SVETAHOR","5":"MISS LIUDMILA LADYNSKAIA","6":"MR. DENIS SHELUDKO","7":"MISS TATIANA SHELUDKO","8":"MISS MARINA NOVIKOVA"},"E3":{"1":"MR. JOUNI EEMELI KAIJALAINEN","2":"MR. NICO ADAM HOETTI","3":"MR. EVGENII KOSHEL","4":"MISS IRINA KOSHEL","5":"BOY IVAN KOSHEL","7":"MR. ANDREY KOVALCHUK","8":"MISS ANNA KAROLIINA KARVINEN"},"E4":{"1":"MR. ALIAKSANDR KARALENKA","2":"MISS MARYIA KARALENKA","6":"MR. DMITRII SETAROV","7":"BOY MAKSIM ROGOV","8":"BOY MAKSIM ROGOV"},"E5":{"1":"MR. ANDREI SOKOLOV","8":"MISS VALERIIA SOKOLOVA"},"F1":{"1":"MR. IAKOV NIKOLAEV","2":"MRS.ABLAEVA DZHIVER","3":"MS.ELVINA  ABLAEVA","4":"DIANA KHIL","5":"MISS JESSICA LEE","6":"BOY JACK LEE LARKIN","7":"BOY JOEY LEE LARKIN","8":"MISS VIKTORIIA NIKOLAEVA"},"F2":{"1":"MR. SERGEY BARYSHNIKOV","2":"MISS ANASTASIIA DESIATOVA","3":"MR. VADIM DESIATOV","4":"MR. VADIM DESIATOV","5":"MR. DENIS MASLOV","6":"MR. IGOR BOZHKO","7":"MISS OLGA BARYSHNIKOVA","8":"MR. ALEKSANDR KOLESNIK"},"F3":{"1":"MR. IGOR BOZHKO","2":"SVETLANA ROGATCHIKOVA","3":"SERGEI SAVCHENKOV","6":"MR. IURII KATOVICH","7":"MISS ALEKSANDRA NOTERZOR","8":"MISS IRINA KOKOREVA"},"F4":{"1":"MR.KUZNERTSOV IVAN","2":"MS.ELVIRA BORISOVA","3":"MISS ALENA VOROBEVA","4":"MR. ILIA VOROBEV","5":"MR. PAVEL KUZNETSOV","6":"GIRL MARIIA VOROBEVA","7":"MR. VITALII KALMYNIN","8":"MISS RINA KALMYNINA"},"F5":{"1":"Ms.DARIA TSATSINA","8":"Ms.MAKSIM TSATSIN"}};
+// Wine reservations read from the Wine No. column of Guest Reservation form 2026.xlsx.
+const referenceGuestWines = {
+  A2:{"1":"SP011"}, A5:{"5":"WW016"}, B1:{"3":"RW 021"},
+  C1:{"1":"WW020"}, D4:{"1":"WW017"}, D5:{"3":"WW020"},
+  E2:{"1":"RW025"}, F2:{"3":"WW017","4":"RW022"}
+};
+// Special F2 reservation notes supplied for the external guests.
+const referenceGuestNotes = {
+  F2:{"2":"External Guest · Birthday Cake","3":"External Guest"}
+};
 // Room occupancy totals: count unique room numbers, not occupied seats.
 const propertyRoomCapacity = 211;
 const uniqueBookedRooms = new Set(
@@ -1004,19 +1025,21 @@ function renderRoomList(){
     const nameSeats = referenceGuestNames[table] || {};
     const seatNumbers = [...new Set([...Object.keys(roomSeats), ...Object.keys(nameSeats)])]
       .sort((a,b) => Number(a)-Number(b));
-    const seats = seatNumbers.map(seat => ({seat, room: roomSeats[seat] || '', guest: nameSeats[seat] || ''}))
-      .filter(item => !query || `${table} seat ${item.seat} ${item.room || 'n/a'} ${item.guest}`.toLowerCase().includes(query));
+    const seats = seatNumbers.map(seat => ({seat, room: roomSeats[seat] || '', guest: nameSeats[seat] || '', wine: referenceGuestWines[table]?.[seat] || '', note: referenceGuestNotes[table]?.[seat] || ''}))
+      .filter(item => !query || `${table} seat ${item.seat} ${item.room || 'n/a'} ${item.guest} ${item.wine} ${item.note}`.toLowerCase().includes(query));
     if(!seats.length) return;
-    html += `<tr class="room-list-group"><th colspan="3">TABLE ${roomListEscape(table)}<span>${seats.length} reserved seat${seats.length===1?'':'s'}</span></th></tr>`;
-    seats.forEach(({seat,room,guest}) => {
+    html += `<tr class="room-list-group"><th colspan="5">TABLE ${roomListEscape(table)}<span>${seats.length} reserved seat${seats.length===1?'':'s'}</span></th></tr>`;
+    seats.forEach(({seat,room,guest,wine,note}) => {
       visibleSeats++;
       if(room) visibleRooms.add(room);
       const color = room ? (roomColorMap[room]?.color || '#8b9295') : 'transparent';
       const roomLabel = room || 'N/A';
-      html += `<tr><td>Seat ${roomListEscape(seat)}</td><td><span class="room-list-room"><i class="room-list-swatch" style="background:${color}"></i>${roomListEscape(roomLabel)}</span></td><td>${roomListEscape(guest || '—')}</td></tr>`;
+      const wineLabel = wine ? `<span class="wine-list-label" title="Wine reserved · ${roomListEscape(wine)}">🍷 ${roomListEscape(wine)}</span>` : '<span class="wine-list-none">—</span>';
+      const noteLabel = note ? `<span class="room-list-note">${note.toLowerCase().includes('birthday cake') ? '🎂 ' : ''}${roomListEscape(note)}</span>` : '<span class="wine-list-none">—</span>';
+      html += `<tr><td>Seat ${roomListEscape(seat)}</td><td><span class="room-list-room"><i class="room-list-swatch" style="background:${color}"></i>${roomListEscape(roomLabel)}</span></td><td>${roomListEscape(guest || '—')}</td><td>${wineLabel}</td><td>${noteLabel}</td></tr>`;
     });
   });
-  roomListBody.innerHTML = html || '<tr><td class="room-list-empty" colspan="3">No matching reserved seats found.</td></tr>';
+  roomListBody.innerHTML = html || '<tr><td class="room-list-empty" colspan="5">No matching reserved seats found.</td></tr>';
   const allSeatKeys = new Set();
   [...new Set([...Object.keys(referenceGuestRooms), ...Object.keys(referenceGuestNames)])].forEach(table => {
     [...new Set([...Object.keys(referenceGuestRooms[table] || {}), ...Object.keys(referenceGuestNames[table] || {})])]
@@ -1048,16 +1071,19 @@ function addSeatNumberBadges(){
       const offset=referenceSeatOffsets[seat];
       const chip=document.createElement('button');
       chip.type='button';
-      chip.className=`seat-number ${room ? 'reserved room-colored' : markerColor ? 'reserved '+markerColor : 'available'}`;
+      const wine=referenceGuestWines[table]?.[seat]||'';
+      const note=referenceGuestNotes[table]?.[seat]||'';
+      const birthday=note.toLowerCase().includes('birthday cake');
+      chip.className=`seat-number ${room ? 'reserved room-colored' : markerColor ? 'reserved '+markerColor : 'available'}${wine ? ' wine-booked' : ''}${birthday ? ' birthday-booked' : ''}${note.toLowerCase().includes('external guest') ? ' external-guest' : ''}`;
       chip.textContent=seat;
       chip.dataset.table=table;
       chip.dataset.seat=seat;
-      chip.setAttribute('aria-label',`${table}, Seat ${seat}: show guest room number`);
+      chip.setAttribute('aria-label',`${table}, Seat ${seat}: show guest room number${wine ? `; wine reserved, code ${wine}` : ''}${note ? `; ${note}` : ''}`);
       if(room && roomColorMap[room]) { chip.style.setProperty('--seat-color',roomColorMap[room].color); chip.style.setProperty('--seat-text-color',roomColorMap[room].text); }
       else if(markerColor) chip.style.setProperty('--seat-color',seatColorHex[markerColor]||'#8b9295');
       chip.style.left=`${(center.x+offset.dx).toFixed(4)}%`;
       chip.style.top=`${(center.y+offset.dy).toFixed(4)}%`;
-      chip.title=room ? `${table} · Seat ${seat} · Room ${room}` : markerColor ? `${table} · Seat ${seat} · ${markerColor} reservation` : `${table} · Seat ${seat} · no reservation marker`;
+      chip.title=[`${table} · Seat ${seat}`, room ? `Room ${room}` : markerColor ? `${markerColor} reservation` : 'no reservation marker', wine ? `🍷 Wine reserved · ${wine}` : '', note].filter(Boolean).join(' · ');
       $('floor').appendChild(chip);
     });
   });
@@ -1080,6 +1106,9 @@ seatRoomOverlay.innerHTML = `
     <div class="seat-room-value" id="seatRoomValue">—</div>
     <div class="seat-room-label seat-room-guest-label">GUEST NAME · ชื่อผู้เข้าพัก</div>
     <div class="seat-room-guest" id="seatGuestName">—</div>
+    <div class="seat-room-special" id="seatRoomSpecial"></div>
+    <div class="seat-room-label">WINE RESERVATION · การจองไวน์</div>
+    <div class="seat-room-wine" id="seatWineInfo">ไม่มีรายการจองไวน์</div>
     <p class="seat-room-note" id="seatRoomNote"></p>
   </section>`;
 document.body.appendChild(seatRoomOverlay);
@@ -1090,9 +1119,15 @@ const closeSeatRoomDialog = () => {
 function openSeatRoomDialog(table, seat){
   const room = referenceGuestRooms[table]?.[seat] || '';
   const guest = referenceGuestNames[table]?.[seat] || '';
+  const wine = referenceGuestWines[table]?.[seat] || '';
+  const note = referenceGuestNotes[table]?.[seat] || '';
   $('seatRoomHeading').textContent = `${table} · Seat ${seat}`;
   $('seatRoomValue').textContent = room || (guest ? 'N/A' : 'ไม่มีข้อมูลห้องพัก');
   $('seatGuestName').textContent = guest || 'ไม่มีชื่อผู้เข้าพักในเอกสาร';
+  $('seatRoomSpecial').textContent = note.includes('Birthday Cake') ? `🎂 ${note}` : note;
+  $('seatRoomSpecial').classList.toggle('has-special', Boolean(note));
+  $('seatWineInfo').textContent = wine ? `🍷 จองไวน์แล้ว · Wine No. ${wine}` : 'ไม่มีรายการจองไวน์ในเอกสาร';
+  $('seatWineInfo').classList.toggle('has-wine', Boolean(wine));
   $('seatRoomNote').textContent = room
     ? 'เลขห้องและชื่อผู้เข้าพักตามไฟล์ Guest Reservation form 2026'
     : guest
