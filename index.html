@@ -828,6 +828,31 @@ img.station-member-avatar{
  #wineReservedDialog .wine-reservation-guest{font-size:10px}
  #wineReservedDialog .wine-reservation-code{font-size:9px;padding:4px 5px;white-space:normal}
 }
+
+/* Guest count summary positioned just below the station labels in the floor-plan artwork. */
+.station-guest-summary{
+  position:absolute;inset:0;z-index:1;pointer-events:none;line-height:normal;
+}
+.station-guest-summary-item{
+  position:absolute;top:84.9%;transform:translate(-50%,-50%);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  min-width:78px;padding:4px 4px 3px;gap:1px;
+  border:1px solid rgba(194,157,91,.48);border-radius:8px;
+  background:rgba(255,255,255,.94);
+  color:#28565a;box-shadow:0 2px 5px rgba(30,60,60,.10);
+  text-align:center;white-space:nowrap;
+}
+.station-guest-summary-item strong{
+  font-size:14px;line-height:1.05;font-weight:900;letter-spacing:.1px;
+}
+.station-guest-summary-item small{
+  font-size:7.5px;line-height:1.05;font-weight:800;letter-spacing:.25px;color:#7a8985;
+}
+@media(max-width:700px){
+  .station-guest-summary-item{min-width:78px;padding:4px 4px 3px;border-radius:7px}
+  .station-guest-summary-item strong{font-size:13px}
+  .station-guest-summary-item small{font-size:7px}
+}
 </style>
 
 </head><body>
@@ -895,6 +920,14 @@ img.station-member-avatar{
 <button class="pin service-pin" data-station="STAGE" style="left:76%;top:97%" title="MC / Stage" aria-label="MC">MC</button>
 <button class="pin service-pin" data-station="SOUND SYSTEM" style="left:83%;top:91.8%" title="Sound System" aria-label="Sound System">Sound System</button>
 
+<div class="station-guest-summary" aria-label="Guest count by station">
+  <div class="station-guest-summary-item" style="left:38.25%" title="Station A · Tables A1–A6 · 0 guests" aria-label="Station A, tables A1 to A6: 0 guests"><strong>0 GUESTS</strong><small>A1–A6</small></div>
+  <div class="station-guest-summary-item" style="left:49.80%" title="Station B · Tables B1–B6 · 2 guests" aria-label="Station B, tables B1 to B6: 2 guests"><strong>2 GUESTS</strong><small>B1–B6</small></div>
+  <div class="station-guest-summary-item" style="left:60.57%" title="Station C · Tables C1–C6 · 4 guests" aria-label="Station C, tables C1 to C6: 4 guests"><strong>4 GUESTS</strong><small>C1–C6</small></div>
+  <div class="station-guest-summary-item" style="left:70.31%" title="Station D · Tables D1–D6 · 0 guests" aria-label="Station D, tables D1 to D6: 0 guests"><strong>0 GUESTS</strong><small>D1–D6</small></div>
+  <div class="station-guest-summary-item" style="left:80.11%" title="Station E · Tables E1–E6 · 9 guests" aria-label="Station E, tables E1 to E6: 9 guests"><strong>9 GUESTS</strong><small>E1–E6</small></div>
+  <div class="station-guest-summary-item" style="left:90.82%" title="Station F · Tables F1–F6 · 8 guests" aria-label="Station F, tables F1 to F6: 8 guests"><strong>8 GUESTS</strong><small>F1–F6</small></div>
+</div>
 </div></div><div class="team-strip" id="teamStrip"><strong id="teamTitle">Station Team</strong><div class="team-members" id="teamMembers"></div></div></section></main>
 <div class="footer">NY-2027 · Staff names and duties are shown in Staff Directory. Numbered badges identify seat positions.</div>
 <script>
